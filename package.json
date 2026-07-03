@@ -1,0 +1,14 @@
+{
+  "name": "gitpush",
+  "version": "1.0.0",
+  "description": "一键推送到 GitHub",
+  "main": "src/index.js",
+  "bin": {
+    "gitpush": "./bin/gitpush.js"
+  },
+  "scripts": {
+    "start": "node bin/gitpush.js"
+  },
+  "keywords": ["git", "github", "push", "cli"],
+  "license": "MIT"
+}
