@@ -18,7 +18,7 @@ function isGitRepo(dir) {
 }
 
 function init(dir) {
-  execSync('git init', { cwd: dir, stdio: 'inherit' });
+  execSync('git init', { cwd: dir, stdio: 'pipe' });
 }
 
 function addSafeDirectory(dir) {
@@ -46,8 +46,14 @@ function hasTrackingBranch(dir) {
 }
 
 function commit(message, dir) {
-  execSync('git add .', { cwd: dir, stdio: 'inherit' });
-  execSync(`git commit -m "${message}"`, { cwd: dir, stdio: 'inherit' });
+  try {
+    execSync('git add .', { cwd: dir, stdio: 'pipe' });
+    execSync(`git commit -m "${message}"`, { cwd: dir, stdio: 'pipe' });
+    return true;
+  } catch (err) {
+    console.error(err.stderr?.toString() || err.message);
+    return false;
+  }
 }
 
 function getRemoteUrl(dir) {
@@ -55,11 +61,11 @@ function getRemoteUrl(dir) {
 }
 
 function addRemote(url, dir) {
-  execSync(`git remote add origin "${url}"`, { cwd: dir, stdio: 'inherit' });
+  execSync(`git remote add origin "${url}"`, { cwd: dir, stdio: 'pipe' });
 }
 
 function setRemoteUrl(url, dir) {
-  execSync(`git remote set-url origin "${url}"`, { cwd: dir, stdio: 'inherit' });
+  execSync(`git remote set-url origin "${url}"`, { cwd: dir, stdio: 'pipe' });
 }
 
 function push(branch, sshCmd, dir, force = false) {
@@ -68,7 +74,8 @@ function push(branch, sshCmd, dir, force = false) {
   try {
     execSync(`git push -u origin "${branch}"${forceFlag}`, { cwd: dir, stdio: 'inherit', env });
     return true;
-  } catch {
+  } catch (err) {
+    console.error(err.stderr?.toString() || err.message);
     return false;
   }
 }
@@ -79,7 +86,8 @@ function pushWithTracking(sshCmd, dir, force = false) {
   try {
     execSync(`git push${forceFlag}`, { cwd: dir, stdio: 'inherit', env });
     return true;
-  } catch {
+  } catch (err) {
+    console.error(err.stderr?.toString() || err.message);
     return false;
   }
 }

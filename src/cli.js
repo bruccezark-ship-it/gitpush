@@ -208,7 +208,8 @@ async function run() {
         commitMsg = (await ask(rl, '  请输入提交说明: ')).trim();
         if (!commitMsg) console.log(`  ${RED}提交说明不能为空${NC}`);
       }
-      git.commit(commitMsg, projectDir);
+      const committed = git.commit(commitMsg, projectDir);
+      if (!committed) error('提交失败，请检查 git 配置');
       ok(`已提交: ${commitMsg}`);
     } else {
       warn('没有新的变更需要提交');
