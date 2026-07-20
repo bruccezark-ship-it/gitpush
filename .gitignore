@@ -1,2 +1,3 @@
 .gitpush.conf
 node_modules/
+.env
